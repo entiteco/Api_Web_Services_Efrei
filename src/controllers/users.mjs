@@ -73,10 +73,54 @@ const Users = class Users {
     });
   }
 
+  showAll() {
+    this.app.get('/users', async (req, res) => {
+      try {
+        const users = await this.UserModel.find({});
+        return res.status(200).json(users);
+      } catch (err) {
+        console.error(`[ERROR] /users -> ${err}`);
+        return res.status(500).json({
+          code: 500,
+          message: 'Internal Server Error'
+        });
+      }
+    });
+  }
+
+  updateById() {
+    this.app.put('/user/:id', async (req, res) => {
+      try {
+        const user = await this.UserModel.findByIdAndUpdate(
+          req.params.id,
+          req.body,
+          { new: true } // Cette option renvoie le document mis à jour
+        );
+
+        if (!user) {
+          return res.status(404).json({
+            code: 404,
+            message: 'User not found'
+          });
+        }
+
+        return res.status(200).json(user);
+      } catch (err) {
+        console.error(`[ERROR] user/update/:id -> ${err}`);
+        return res.status(400).json({
+          code: 400,
+          message: 'Bad Request: Could not update user'
+        });
+      }
+    });
+  }
+
   run() {
     this.create();
     this.showById();
     this.deleteById();
+    this.updateById();
+    this.showAll();
   }
 };
 

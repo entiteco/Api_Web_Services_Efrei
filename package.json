@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "npx eslint ./src/**/*.mjs && node index.mjs ",
     "prod": "node index.mjs production",
-    "lint": "npx eslint ./src/**/*.mjs"
+    "lint": "npx eslint ./src/**/*.mjs",
+    "lint:fix": "npx eslint ./src/**/*.mjs --fix"
   },
   "author": "Cyril Vimard",
   "license": "ISC",
@@ -25,3 +26,4 @@
     "eslint-plugin-import": "^2.27.5"
   }
 }
+

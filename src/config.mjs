@@ -2,11 +2,11 @@ export default {
   development: {
     type: 'development',
     port: 3000,
-    mongodb: 'mongodb+srv://12345:12345@demo.v4muu5b.mongodb.net/ecole'
+    mongodb: 'mongodb+srv://xena_db_user:q6OjVERYgJ18iEgi@efrei1.qjghykr.mongodb.net/efrei1'
   },
   production: {
     type: 'production',
     port: 3000,
-    mongodb: 'mongodb+srv://12345:12345@demo.v4muu5b.mongodb.net/ecole'
+    mongodb: 'mongodb+srv://xena_db_user:q6OjVERYgJ18iEgi@efrei1.qjghykr.mongodb.net/efrei1'
   }
 };

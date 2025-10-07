@@ -5,7 +5,8 @@ const Schema = new mongoose.Schema({
   lastname: String,
   avatar: String,
   age: Number,
-  city: String
+  city: String,
+  postalCode: Number
 }, {
   collection: 'users',
   minimize: false,

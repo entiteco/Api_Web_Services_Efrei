@@ -1,14 +1,29 @@
-// Dependencies
+import 'dotenv/config';
+import rateLimit from 'express-rate-limit';
 import express from 'express';
 import mongoose from 'mongoose';
 import bodyParser from 'body-parser';
 import compression from 'compression';
 import cors from 'cors';
 import helmet from 'helmet';
+import https from 'https';
+import fs from 'fs';
 
 // Core
 import config from './config.mjs';
 import routes from './controllers/routes.mjs';
+
+const limiter = rateLimit({
+  windowMs: 60 * 60 * 1000, // 1 hour (in milliseconds)
+  max: 100, // Limit each IP to 100 requests per window
+  standardHeaders: true, // Return rate limit info in the `RateLimit-*` headers
+  legacyHeaders: false, // Disable the `X-RateLimit-*` headers
+  message: 'Too many requests from this IP, please try again after an hour'
+});
+
+const corsOptions = {
+  origin: 'http://localhost:3000' 
+};
 
 const Server = class Server {
   constructor() {
@@ -63,7 +78,8 @@ const Server = class Server {
 
   middleware() {
     this.app.use(compression());
-    this.app.use(cors());
+    this.app.use(limiter);
+    this.app.use(cors(corsOptions));
     this.app.use(bodyParser.urlencoded({ extended: true }));
     this.app.use(bodyParser.json());
   }
@@ -90,7 +106,18 @@ const Server = class Server {
       this.security();
       this.middleware();
       this.routes();
-      this.app.listen(this.config.port);
+
+      // Define the options for the HTTPS server
+      const httpsOptions = {
+        key: fs.readFileSync('./ssl/private/nginx.key'),  // Path to your private key
+        cert: fs.readFileSync('./ssl/private/nginx.crt') // Path to your new certificate
+      };
+
+      // Create the HTTPS server
+      https.createServer(httpsOptions, this.app).listen(this.config.port, () => {
+        console.log(`[SUCCESS] Server is running on https://localhost:${this.config.port}`);
+      });
+
     } catch (err) {
       console.error(`[ERROR] Server -> ${err}`);
     }

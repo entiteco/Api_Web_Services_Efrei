@@ -1,0 +1,13 @@
+# .gitignore
+
+# Dépendances
+node_modules
+
+# Fichiers d'environnement
+.env
+
+# Logs
+npm-debug.log*
+
+# Fichiers système macOS
+.DS_Store
